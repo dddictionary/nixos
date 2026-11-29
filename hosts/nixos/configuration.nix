@@ -155,8 +155,10 @@ in
     nerd-fonts.blex-mono
   ];
 
-  environment.shells = with pkgs; [zsh];
-  users.users.abrar.shell = pkgs.zsh;
+  # fish is the login shell; zsh stays installed as a fallback.
+  environment.shells = with pkgs; [fish zsh];
+  users.users.abrar.shell = pkgs.fish;
+  programs.fish.enable = true;
   programs.zsh.enable = true;
 
   services.openssh.enable = true;
